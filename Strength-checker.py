@@ -1,27 +1,45 @@
-import re
+import java.util.Scanner;
 
-def check_password_strength(password):
-    score = 0
+public class PasswordStrengthChecker {
 
-    if len(password) >= 8:
-        score += 1
-    if re.search("[A-Z]", password):
-        score += 1
-    if re.search("[a-z]", password):
-        score += 1
-    if re.search("[0-9]", password):
-        score += 1
-    if re.search("[@#$%^&*!]", password):
-        score += 1
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-    if score <= 2:
-        return "Weak Password ❌"
-    elif score == 3 or score == 4:
-        return "Medium Password ⚠️"
-    else:
-        return "Strong Password ✅"
+        System.out.print("Enter your password: ");
+        String password = sc.nextLine();
 
-print("=== Password Strength Checker ===")
-password = input("Enter your password: ")
-result = check_password_strength(password)
-print("Result:", result)
+        checkStrength(password);
+    }
+
+    public static void checkStrength(String password) {
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        boolean hasSpecial = false;
+
+        if (password.length() < 8) {
+            System.out.println("Weak Password: Minimum 8 characters required");
+            return;
+        }
+
+        for (int i = 0; i < password.length(); i++) {
+            char ch = password.charAt(i);
+
+            if (Character.isUpperCase(ch))
+                hasUpper = true;
+            else if (Character.isLowerCase(ch))
+                hasLower = true;
+            else if (Character.isDigit(ch))
+                hasDigit = true;
+            else
+                hasSpecial = true;
+        }
+
+        if (hasUpper && hasLower && hasDigit && hasSpecial)
+            System.out.println("Strong Password 💪");
+        else if ((hasUpper || hasLower) && hasDigit)
+            System.out.println("Medium Password 🙂");
+        else
+            System.out.println("Weak Password ❌");
+    }
+}
